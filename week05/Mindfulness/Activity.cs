@@ -24,8 +24,11 @@ public class Activity
         Console.WriteLine();
 
         Console.Write("How long, in seconds, would you like for your session? ");
-        _duration = int.Parse(Console.ReadLine());
 
+        if (!int.TryParse(Console.ReadLine(), out _duration))
+        {
+            _duration = 10;
+        }
         Console.WriteLine();
         Console.WriteLine("Get ready to begin...");
         ShowSpinner(3);
