@@ -1,0 +1,2 @@
+100
+SimpleGoal:Read the scriptures everyday,Study the scriptures every day,100,True

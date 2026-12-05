@@ -1,0 +1,2 @@
+100
+EternalGoal:Temple Attendance,Attend the temple regularly,100

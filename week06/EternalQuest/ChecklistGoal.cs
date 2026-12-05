@@ -23,22 +23,39 @@ public class ChecklistGoal : Goal
 
     public override int RecordEvent()
     {
+
+        if (_amountCompleted < _target)
+        {
+            _amountCompleted++;
+
+            if (_amountCompleted == _target)
+            {
+                return _points + _bonus;
+            }
+
+            return _points;
+
+        }
         return 0;
     }
 
+
+
     public override bool IsComplete()
     {
-        return false;
+        return _amountCompleted >= _target;
     }
 
     public override string GetDetailsString()
     {
-        return base.GetDetailsString();
+        string status = IsComplete() ? "[X]" : "[ ]";
+
+        return $"{status} {_shortName},({_description}) -- Completed{_amountCompleted}/{_target}";
     }
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal:{_shortName},{_description},{_points},{_bonus},{_target},{_amountCompleted}";
     }
 
 
